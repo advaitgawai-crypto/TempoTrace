@@ -1,0 +1,44 @@
+Phase 1 — Board + State (no AI)
+
+core/board_state.py: wrap python-chess Board, expose play/undo/flip/load-FEN
+Streamlit UI: render board, click-or-drag moves, undo button
+Done when: you can play a full game manually in the UI with no bugs in state
+
+Phase 2 — Stockfish Integration (no AI)
+
+core/engine.py: best move, MultiPV (top-N), PV extraction, eval at depth
+UI: depth slider wired to engine calls
+Done when: engine output matches what you'd expect from running Stockfish manually on the same FEN
+
+Phase 3 — Facts Layer (no AI)
+
+facts/tactics.py: pin/fork/skewer/hanging-piece detectors
+facts/classification.py: Best/Good/Inaccuracy/Mistake/Blunder via eval delta
+facts/accuracy.py: accuracy score aggregation
+Done when: you've manually verified outputs on a handful of known positions (this is the phase worth being most paranoid about, since everything downstream trusts it)
+
+Phase 4 — Explanation Step (LLM, one-way)
+
+llm/client.py + llm/explain.py: facts in, prose out
+llm/guardrail.py: v1 guardrail (check mentioned squares/pieces exist in the facts given)
+Done when: explanations are accurate and the guardrail actually catches a deliberately-broken test case
+
+Phase 5 — Tool Calling (LLM, parsing commands)
+
+llm/parser.py: natural language → find_move/make_move calls, validated against legal moves
+Fallback path for ambiguous commands (ask for clarification instead of guessing)
+Done when: a set of sample commands all resolve to correct legal moves or a clarification prompt
+
+Phase 6 — Full-Game Review
+
+review/game_review.py: loop classification + explanation across a PGN
+Done when: you can load a full game and get per-move classifications + key-moment explanations
+
+Phase 7 — Unified Chat Interface
+
+Merge moves, lines, depth, explanations, review into one conversational flow in app.py
+
+Phase 8 — Fine-tuning & Open-sourcing
+
+LoRA fine-tune on positional concepts (once gaps from Phase 4–6 are known)
+Publish code + weights

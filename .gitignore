@@ -1,0 +1,68 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+build/
+dist/
+
+# --- Virtual environments ---
+venv/
+env/
+.venv/
+chess-explainer-env/
+
+# --- Environment / secrets ---
+.env
+.env.*
+*.key
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Editor/IDE ---
+.vscode/
+.idea/
+*.swp
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Model weights & fine-tuning artifacts (too large for git) ---
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+models/
+checkpoints/
+lora_output/
+runs/
+wandb/
+
+# --- Datasets (e.g. Lichess puzzle dumps, PGN archives) ---
+data/
+*.pgn
+*.csv
+datasets/
+
+# --- Ollama local model cache (if accidentally inside repo) ---
+.ollama/
+
+# --- Stockfish binary (install separately, don't commit) ---
+stockfish
+stockfish-*
+
+# --- Cache files from this project's analysis caching ---
+.cache/
+*.cache
