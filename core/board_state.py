@@ -1,3 +1,5 @@
+import chess.pgn
+import io
 import chess
 
 class Board:
@@ -23,6 +25,18 @@ class Board:
 
     def getFEN(self):
         return self.board.fen()
-
-x = Board()
-print(x.getFEN())
+    
+    def loadPGN(self, pgnText):
+        pgn = io.StringIO(pgnText)
+        game = chess.pgn.read_game(pgn)
+        self.board = chess.Board()
+        moves = []
+        if game:
+            for move in game.mainline_moves():
+                sanString = self.board.san(move)
+                self.board.push(move)
+                moves.append(sanString)
+            self.board = chess.Board()  # reset only AFTER all moves processed
+        else:
+            raise ValueError("invalid pgn")
+        return moves
