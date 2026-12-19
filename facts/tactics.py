@@ -47,6 +47,11 @@ def is_sacrifice(fen_before, move, engine, depth=15):
     board_after_move = board_before.copy()
     board_after_move.push(move)
 
+    if board_after_move.is_game_over():
+        return False  # a mate ends the game; there's no reply to evaluate
+
+
+
     opponent_best = engine.BestMove(board_after_move.fen(), depth=depth)
     board_after_reply = board_after_move.copy()
     board_after_reply.push(chess.Move.from_uci(opponent_best["pv"][0]))
@@ -1208,3 +1213,43 @@ def positional_facts(board, color):
         "pawn_breaks": [m.uci() for m in pawn_breaks(board, color)],
         "attacking_potential": attacking_potential(board, color),
     }
+
+def walk_pv_and_collect_facts(board, pv, pv_depth):
+    """
+    Walk `pv` (a list of UCI move strings, as returned in an engine
+    TopLines/BestMove entry's "pv") forward from `board` up to
+    `pv_depth` plies, collecting positional_facts() for BOTH colors at
+    each resulting position. Stops early if the PV runs out of moves
+    first (a short mate-in-N line, for instance) -- never pads with
+    nothing.
+
+    Returns a list of per-ply dicts, in play order:
+        {
+            "ply": 1,
+            "move_san": "Nf3",         # SAN, relative to the position before this ply
+            "move_uci": "g1f3",
+            "fen_after": "...",
+            "white_facts": {...},      # positional_facts(board, chess.WHITE)
+            "black_facts": {...},      # positional_facts(board, chess.BLACK)
+        }
+
+    `board` is not mutated -- this works on its own copy.
+    """
+    walked = board.copy()
+    plies = []
+
+    for i, move_uci in enumerate(pv[:pv_depth]):
+        move = chess.Move.from_uci(move_uci)
+        move_san = walked.san(move)
+        walked.push(move)
+
+        plies.append({
+            "ply": i + 1,
+            "move_san": move_san,
+            "move_uci": move_uci,
+            "fen_after": walked.fen(),
+            "white_facts": positional_facts(walked, chess.WHITE),
+            "black_facts": positional_facts(walked, chess.BLACK),
+        })
+
+    return plies

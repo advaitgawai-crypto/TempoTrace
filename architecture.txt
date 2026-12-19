@@ -1,40 +1,39 @@
-tempo-trace/
-├── README.md
-├── .gitignore
-├── requirements.txt
-│
-├── app.py                      # Streamlit entry point (UI: board, chat, depth slider)
-│
-├── core/
-│   ├── __init__.py
-│   ├── board_state.py          # wraps the single python-chess Board object
-│   └── engine.py                # Stockfish integration (best move, MultiPV, PV, eval)
-│
-├── facts/
-│   ├── __init__.py
-│   ├── tactics.py                # pin / fork / skewer / hanging-piece detectors
-│   ├── classification.py         # eval-delta based move classification
-│   └── accuracy.py                # accuracy scoring across a game
-│
-├── llm/
-│   ├── __init__.py
-│   ├── client.py                  # Ollama wrapper
-│   ├── explain.py                  # facts -> prose
-│   ├── parser.py                    # natural language -> tool calls (find_move/make_move)
-│   ├── guardrail.py                  # checks LLM output against real board before showing it
-│   └── prompts/
-│       ├── explain_system.txt
-│       └── parse_system.txt
-│
-├── review/
-│   └── game_review.py            # loops classification + explanation over a full PGN
-│
-├── tests/
-│   ├── test_board_state.py
-│   ├── test_engine.py
-│   ├── test_tactics.py
-│   ├── test_classification.py
-│   └── test_guardrail.py
-│
-└── scripts/
-    └── check_gpu.sh               # nvidia-smi sanity check mentioned in setup
+    tempo-trace/
+    ├── README.md
+    ├── .gitignore
+    ├── requirements.txt
+    │
+    ├── app.py                      # Streamlit entry point (UI: board, chat, depth slider)
+    │
+    ├── core/
+    │   ├── __init__.py
+    │   ├── board_state.py          # wraps the single python-chess Board object
+    │   └── engine.py                # Stockfish integration (best move, MultiPV, PV, eval)
+    │
+    ├── facts/
+    │   ├── __init__.py
+    │   ├── tactics.py                # pin / fork / skewer / hanging-piece detectors
+    │   └── classification.py         # eval-delta based move classification
+    │
+    ├── llm/
+    │   ├── __init__.py
+    │   ├── client.py                  # Ollama wrapper
+    │   ├── explain.py                  # facts -> prose
+    │   ├── parser.py                    # natural language -> tool calls (find_move/make_move)
+    │   ├── guardrail.py                  # checks LLM output against real board before showing it
+    │   └── prompts/
+    │       ├── explain_system.txt
+    │       └── parse_system.txt
+    │
+    ├── review/
+    │   └── game_review.py            # loops classification + explanation over a full PGN
+    │
+    ├── tests/
+    │   ├── test_board_state.py
+    │   ├── test_engine.py
+    │   ├── test_tactics.py
+    │   ├── test_classification.py
+    │   └── test_guardrail.py
+    │
+    └── scripts/
+        └── check_gpu.sh               # nvidia-smi sanity check mentioned in setup
