@@ -6,7 +6,7 @@ load_dotenv()
 
 def genOllama(prompt: str) -> str:
     response = ollama.chat(
-        model="qwen2.5:7b",
+        model="qwen2.5:14b",
         messages=[{"role":"user", "content": prompt}]
     )
     return response["message"]["content"]
@@ -22,9 +22,9 @@ def genGroq(prompt: str, api_key: str) -> str:
     return response.choices[0].message.content
 
 def generate(prompt: str, api_key: str = None) -> str:
-    # try:
-    #     return genOllama(prompt)
-    # except Exception:
+    try:
+        return genOllama(prompt)
+    except Exception:
         key = api_key or os.getenv("GROQ_API_KEY")
         if not key:
             raise RuntimeError("GROQ_API_KEY is not set. Add it to .env.")
